@@ -36,7 +36,7 @@ export function NoEncontrada() {
       <p>Puede que el enlace esté mal escrito o que la pieza ya no esté disponible. Tu carrito y tus favoritos siguen guardados.</p>
       <div className="portada-botones">
         <Link href="/tienda" className="btn">
-          Ir a la tienda
+          Ir al catálogo
         </Link>
         <Link href="/" className="btn claro">
           Volver al inicio
@@ -47,7 +47,7 @@ export function NoEncontrada() {
           <div className="seccion-cabeza">
             <h2>Quizás buscabas</h2>
             <Link href="/tienda" className="pildora-enlace">
-              Ver toda la tienda <Icono nombre="der" tam={15} />
+              Ver todo el catálogo <Icono nombre="der" tam={15} />
             </Link>
           </div>
           <Cuadricula productos={sugeridas} />

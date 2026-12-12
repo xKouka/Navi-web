@@ -39,7 +39,7 @@ export default function Favoritos() {
           Las que marques con el corazón aparecen aquí para que las encuentres rápido.
           <div>
             <Link href="/tienda" className="btn">
-              Ir a la tienda
+              Ir al catálogo
             </Link>
           </div>
         </div>

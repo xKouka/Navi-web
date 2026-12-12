@@ -77,7 +77,7 @@ export default function PaginaProducto() {
   return (
     <div className="contenedor con-barra">
       <nav className="migas" aria-label="Ruta">
-        <Link href="/tienda">Tienda</Link> <Icono nombre="der" tam={12} />
+        <Link href="/tienda">Catálogo</Link> <Icono nombre="der" tam={12} />
         <Link href={`/tienda?cat=${encodeURIComponent(p.categoria)}`}>{nombreCategoria(p.categoria)}</Link> <Icono nombre="der" tam={12} />
         <strong>{nombre}</strong>
       </nav>

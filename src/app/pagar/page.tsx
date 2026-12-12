@@ -40,7 +40,7 @@ export default function Pagar() {
           Agrega algunas piezas y vuelve aquí para enviar tu pedido.
           <div>
             <Link href="/tienda" className="btn">
-              Ir a la tienda
+              Ir al catálogo
             </Link>
           </div>
         </div>

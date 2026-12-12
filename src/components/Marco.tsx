@@ -70,10 +70,8 @@ function Encabezado({ ruta }: { ruta: string }) {
             Inicio
           </Link>
           <Link href="/tienda" className={activo("/tienda") || activo("/producto") ? "activo" : ""}>
-            Tienda
+            Catálogo
           </Link>
-          <Link href="/tienda?orden=nuevos">Nuevos</Link>
-          <Link href="/tienda?cat=COLLAR">Collares</Link>
         </nav>
         <form className={`buscador ${buscarAbierto ? "abierto" : ""}`} role="search" onSubmit={buscar}>
           <Icono nombre="buscar" tam={17} />
@@ -187,7 +185,7 @@ export function PanelCarrito() {
             <Icono nombre="bolsa" tam={36} />
             <p>Tu carrito está vacío.</p>
             <Link href="/tienda" className="btn" onClick={cerrarCarrito}>
-              Ir a la tienda
+              Ir al catálogo
             </Link>
           </div>
         ) : (

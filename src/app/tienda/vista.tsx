@@ -127,14 +127,14 @@ export function VistaTienda() {
   return (
     <div className="contenedor">
       <nav className="migas" aria-label="Ruta">
-        <Link href="/">Inicio</Link> <Icono nombre="der" tam={12} /> <strong>Tienda</strong>
+        <Link href="/">Inicio</Link> <Icono nombre="der" tam={12} /> <strong>Catálogo</strong>
       </nav>
       <div className="tienda">
         {panel}
         <section>
           <div className="seccion-cabeza" style={{ marginBottom: 10 }}>
             <div>
-              <h1>{f.q ? `Resultados para «${f.q}»` : f.cats.length === 1 ? nombreCategoria(f.cats[0]) : "Tienda"}</h1>
+              <h1>{f.q ? `Resultados para «${f.q}»` : f.cats.length === 1 ? nombreCategoria(f.cats[0]) : "Catálogo"}</h1>
               <p className="subtitulo">
                 {productos ? `${total === 1 ? "1 pieza" : `${total} piezas`} · ` : ""}Precios en bolívares a la tasa BCV de hoy
               </p>

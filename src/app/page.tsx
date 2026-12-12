@@ -42,7 +42,7 @@ export default function Inicio() {
           <p>Bisutería pensada en Margarita. Elige tus piezas, arma tu pedido y lo confirmamos contigo por WhatsApp.</p>
           <div className="portada-botones">
             <Link href="/tienda" className="btn dorado">
-              Ver la tienda
+              Ver el catálogo
             </Link>
             <a href="#como-comprar" className="btn fantasma">
               ¿Cómo comprar? <Icono nombre="der" tam={16} />
@@ -66,7 +66,7 @@ export default function Inicio() {
               <p className="subtitulo">Recién llegadas · Precios en bolívares a la tasa BCV de hoy</p>
             </div>
             <Link href="/tienda" className="pildora-enlace">
-              Ver toda la tienda <Icono nombre="der" tam={15} />
+              Ver todo el catálogo <Icono nombre="der" tam={15} />
             </Link>
           </div>
           <div className="chips" style={{ marginBottom: 18 }}>

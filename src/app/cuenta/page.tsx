@@ -76,7 +76,7 @@ export default function Cuenta() {
               Cuando envíes uno por WhatsApp, aparece aquí.
               <div>
                 <Link href="/tienda" className="btn">
-                  Ir a la tienda
+                  Ir al catálogo
                 </Link>
               </div>
             </div>

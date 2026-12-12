@@ -8,7 +8,7 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 const berkshire = Berkshire_Swash({ variable: "--font-berkshire", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: { default: "Navi Accesorios · Tienda", template: "%s · Navi Accesorios" },
+  title: { default: "Navi Accesorios · Catálogo", template: "%s · Navi Accesorios" },
   description: "Bisutería en Isla de Margarita. Elige tus piezas, arma tu pedido y lo confirmamos contigo por WhatsApp.",
 };
 
