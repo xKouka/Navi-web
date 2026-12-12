@@ -614,3 +614,25 @@ a.etiqueta:hover { background: #d9dccd; }
   .barra-comprar .contador button { width: 32px; }
   .barra-comprar .contador span { min-width: 20px; }
 }
+
+/* ---------- Teléfono: todo centrado ---------- */
+@media (max-width: 860px) {
+  .pie-fila { flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+  .pie-fila > div:first-child { flex: none; }
+  .pie-col { align-items: center; }
+  .pie-col a:hover { transform: none; }
+
+  .portada { text-align: center; }
+  .portada p { margin-left: auto; margin-right: auto; }
+  .portada-botones { justify-content: center; }
+  .portada .etiqueta-oro { justify-content: center; }
+
+  .seccion-cabeza { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+  .seccion-cabeza .subtitulo { max-width: 300px; margin-left: auto; margin-right: auto; }
+  .seccion > .chips { justify-content: center; }
+
+  .ventajas { text-align: center; }
+  .ventaja { flex-direction: column; align-items: center; text-align: center; }
+  .paso-compra { text-align: center; }
+  .paso-compra::before { margin-left: auto; margin-right: auto; }
+}
