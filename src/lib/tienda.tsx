@@ -28,6 +28,8 @@ interface Ctx {
   productos: Producto[] | null;
   errorCarga: string | null;
   tasa: number;
+  /** Texto del mensaje de WhatsApp que Navi cambió en Navi Caja (null: el original). */
+  plantilla: string | null;
   recargar: () => void;
   producto: (codigo: string) => Producto | undefined;
 
@@ -87,7 +89,10 @@ export function Tienda({ children }: { children: ReactNode }) {
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [plantilla, setPlantilla] = useState<string | null>(null);
   const recargar = useCallback(() => {
+    // Si falla, el mensaje usa el texto original: no detiene la tienda.
+    supabase.rpc("mensaje_tienda").then(({ data, error }) => !error && setPlantilla(typeof data === "string" && data.trim() ? data : null));
     Promise.all([supabase.rpc("catalogo"), supabase.rpc("tasa_tienda")]).then(([c, t]) => {
       if (c.error || t.error) {
         setErrorCarga("No pudimos cargar la tienda. Revisa tu conexión y vuelve a intentar.");
@@ -227,6 +232,7 @@ export function Tienda({ children }: { children: ReactNode }) {
     productos,
     errorCarga,
     tasa,
+    plantilla,
     recargar,
     producto,
     usuario,

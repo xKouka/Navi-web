@@ -72,7 +72,7 @@ export default function Pagar() {
 
 function FormEntrega({ alEnviar }: { alEnviar: () => void }) {
   const router = useRouter();
-  const { lineas, usuario, vaciar, recargar } = useTienda();
+  const { lineas, usuario, vaciar, recargar, plantilla } = useTienda();
   const [nombre, setNombre] = useState((usuario?.user_metadata?.nombre as string) || "");
   const [whatsapp, setWhatsapp] = useState("");
   const [entrega, setEntrega] = useState<Entrega>("Margarita");
@@ -139,7 +139,7 @@ function FormEntrega({ alEnviar }: { alEnviar: () => void }) {
     const { data: pedido } = await supabase.from("pedidos_web").select("*").eq("numero", numero).single();
     if (ventana && pedido) {
       ventana.opener = null;
-      ventana.location.href = enlaceWhatsApp(mensajePedido(pedido as PedidoWeb));
+      ventana.location.href = enlaceWhatsApp(mensajePedido(pedido as PedidoWeb, plantilla));
     } else {
       ventana?.close();
     }

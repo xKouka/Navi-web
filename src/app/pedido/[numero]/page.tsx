@@ -20,7 +20,7 @@ import { useTienda } from "@/lib/tienda";
 
 export default function PaginaPedido() {
   const { numero } = useParams<{ numero: string }>();
-  const { usuario, sesionLista, avisar } = useTienda();
+  const { usuario, sesionLista, avisar, plantilla } = useTienda();
   const [pedido, setPedido] = useState<PedidoWeb | null | undefined>(undefined);
 
   const usuarioId = usuario?.id;
@@ -63,7 +63,7 @@ export default function PaginaPedido() {
     );
   }
 
-  const mensaje = mensajePedido(pedido);
+  const mensaje = mensajePedido(pedido, plantilla);
   const estado = estadoCliente(pedido);
   const esperando = estado.tono === "espera";
   const copiar = async () => {

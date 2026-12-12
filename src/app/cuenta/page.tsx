@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { useTienda } from "@/lib/tienda";
 
 export default function Cuenta() {
-  const { usuario, sesionLista, avisar } = useTienda();
+  const { usuario, sesionLista, avisar, plantilla } = useTienda();
   const [pedidos, setPedidos] = useState<PedidoWeb[] | null>(null);
 
   const usuarioId = usuario?.id;
@@ -102,7 +102,7 @@ export default function Cuenta() {
                         Ver pedido
                       </Link>
                       {e.tono === "espera" && (
-                        <a href={enlaceWhatsApp(mensajePedido(p))} target="_blank" rel="noopener noreferrer" className="btn wa chico">
+                        <a href={enlaceWhatsApp(mensajePedido(p, plantilla))} target="_blank" rel="noopener noreferrer" className="btn wa chico">
                           <Icono nombre="whatsapp" tam={16} /> Enviar por WhatsApp
                         </a>
                       )}

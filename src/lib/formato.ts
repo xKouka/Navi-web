@@ -115,27 +115,54 @@ export function textoEntrega(p: Pick<PedidoWeb, "entrega" | "zona">): string {
   return p.entrega === "Margarita" ? `Entrega en Margarita${p.zona ? ` (${p.zona})` : ""}` : "Envío nacional por MRW o Zoom";
 }
 
+/** Texto original del mensaje; Navi lo puede cambiar en Navi Caja > Ajustes > Textos de WhatsApp. */
+export const MENSAJE_ORIGINAL = [
+  "¡Hola Navi! Quiero hacer este pedido:",
+  "",
+  "Pedido {numero}",
+  "{piezas}",
+  "",
+  "Total: {total}",
+  "Entrega: {entrega}",
+  "",
+  "Nombre: {nombre}",
+  "WhatsApp: {whatsapp}",
+  "Dirección: {direccion}",
+  "Pago: {pago}",
+  "Nota: {nota}",
+].join("\n");
+
+/** Llena los campos {así}. Una línea cuyos campos quedan todos vacíos se quita. */
+export function rellenar(plantilla: string, valores: Record<string, string | null | undefined>): string {
+  return plantilla
+    .replace(/\r/g, "")
+    .split("\n")
+    .flatMap((l) => {
+      const usados = [...l.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).filter((k) => k in valores);
+      if (usados.length && usados.every((k) => !(valores[k] ?? "").trim())) return [];
+      return [l.replace(/\{(\w+)\}/g, (m, k: string) => (k in valores ? (valores[k] ?? "") : m))];
+    })
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 /** El mensaje que el cliente le manda a Navi por WhatsApp. */
-export function mensajePedido(p: PedidoWeb): string {
-  const lineas = p.items.map((i) => `• ${i.cantidad} × ${i.descripcion} — ${fmtBs(enBs(i.precio * i.cantidad, p.tasa))}`);
-  const partes = [
-    "¡Hola Navi! Quiero hacer este pedido:",
-    "",
-    `Pedido ${p.numero}`,
-    ...lineas,
-    "",
-    `Total: ${fmtBs(p.total_bs)} (${fmtUsd(p.total)} a tasa BCV ${fmtTasa(p.tasa)})`,
-    p.entrega === "Margarita"
-      ? `Entrega: en Margarita${p.zona ? `, ${p.zona}` : ""} (el costo lo cuadramos por aquí)`
-      : "Envío: nacional por MRW o Zoom (lo pago al retirar)",
-    "",
-    `Nombre: ${p.nombre}`,
-    `WhatsApp: ${p.whatsapp}`,
-  ];
-  if (p.direccion) partes.push(`${p.entrega === "Margarita" ? "Dirección" : "Agencia"}: ${p.direccion}`);
-  partes.push(`Pago: ${p.metodo}`);
-  if (p.nota) partes.push(`Nota: ${p.nota}`);
-  return partes.join("\n");
+export function mensajePedido(p: PedidoWeb, plantilla?: string | null): string {
+  return rellenar(plantilla?.trim() ? plantilla : MENSAJE_ORIGINAL, {
+    numero: p.numero,
+    piezas: p.items.map((i) => `• ${i.cantidad} × ${i.descripcion} — ${fmtBs(enBs(i.precio * i.cantidad, p.tasa))}`).join("\n"),
+    total: `${fmtBs(p.total_bs)} (${fmtUsd(p.total)} a tasa BCV ${fmtTasa(p.tasa)})`,
+    entrega:
+      p.entrega === "Margarita"
+        ? `en Margarita${p.zona ? `, ${p.zona}` : ""} (el costo lo cuadramos por aquí)`
+        : "envío nacional por MRW o Zoom (lo pago al retirar)",
+    nombre: p.nombre,
+    whatsapp: p.whatsapp,
+    direccion: p.direccion,
+    pago: p.metodo,
+    nota: p.nota,
+  });
 }
 
 export function fechaCorta(iso: string): string {
